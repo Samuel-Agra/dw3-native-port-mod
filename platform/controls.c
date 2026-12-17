@@ -31,6 +31,8 @@ static const struct {
 static const int ORDER[16] = {14, 13, 15, 12, 10, 11, 8, 9, 1, 2, 3, 0, 4, 6, 7, 5};
 static const char *LABELS[16] = {"Select", "L3", "R3", "Start", "Up", "Right", "Down", "Left",
                                  "L2", "R2", "L1", "R1", "Triangle", "Circle", "Cross", "Square"};
+static const char *const LABELS_PT[16] = {"Select", "L3", "R3", "Start", "Cima", "Direita", "Baixo", "Esquerda",
+                                          "L2", "R2", "L1", "R1", "Triângulo", "Círculo", "X", "Quadrado"};
 /* each button's place on a gamepad: its PlayStation icon */
 static const int PLACE[16] = {
     SDL_GAMEPAD_BUTTON_BACK, SDL_GAMEPAD_BUTTON_LEFT_STICK, SDL_GAMEPAD_BUTTON_RIGHT_STICK, SDL_GAMEPAD_BUTTON_START,
@@ -176,20 +178,20 @@ static float button(SDL_Renderer *r, int fam, int src, float x, float y, int cha
 /* "[icon][icon] text  [icon] text": the help line, the tabs' or the page's,
    by keyboard or pad; its width */
 float controls_hint(SDL_Renderer *r, float x, float y, int draw) {
-    static const struct {
+    const struct {
         int key, src;
         const char *text;
     } PARTS[4][6] = {
-        {{SDL_SCANCODE_Q, 0, NULL}, {SDL_SCANCODE_E, 0, "tab"}, {SDL_SCANCODE_LEFT, 0, NULL}, {SDL_SCANCODE_RIGHT, 0, "set"}, {SDL_SCANCODE_ESCAPE, 0, "close"}},
-        {{0, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, NULL}, {0, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, "tab"}, {0, DPAD, "set"}, {0, SDL_GAMEPAD_BUTTON_EAST, "close"}},
-        {{SDL_SCANCODE_RETURN, 0, "set"}, {SDL_SCANCODE_DELETE, 0, "clear"}, {SDL_SCANCODE_ESCAPE, 0, "back"}},
-        {{0, SDL_GAMEPAD_BUTTON_SOUTH, "set"}, {0, SDL_GAMEPAD_BUTTON_NORTH, "clear"}, {0, SDL_GAMEPAD_BUTTON_EAST, "back"}},
+        {{SDL_SCANCODE_Q, 0, NULL}, {SDL_SCANCODE_E, 0, (g_menu_pt ? "aba" : "tab")}, {SDL_SCANCODE_LEFT, 0, NULL}, {SDL_SCANCODE_RIGHT, 0, (g_menu_pt ? "ajustar" : "set")}, {SDL_SCANCODE_ESCAPE, 0, (g_menu_pt ? "fechar" : "close")}},
+        {{0, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, NULL}, {0, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, (g_menu_pt ? "aba" : "tab")}, {0, DPAD, (g_menu_pt ? "ajustar" : "set")}, {0, SDL_GAMEPAD_BUTTON_EAST, (g_menu_pt ? "fechar" : "close")}},
+        {{SDL_SCANCODE_RETURN, 0, (g_menu_pt ? "atribuir" : "set")}, {SDL_SCANCODE_DELETE, 0, (g_menu_pt ? "limpar" : "clear")}, {SDL_SCANCODE_ESCAPE, 0, (g_menu_pt ? "voltar" : "back")}},
+        {{0, SDL_GAMEPAD_BUTTON_SOUTH, (g_menu_pt ? "atribuir" : "set")}, {0, SDL_GAMEPAD_BUTTON_NORTH, (g_menu_pt ? "limpar" : "clear")}, {0, SDL_GAMEPAD_BUTTON_EAST, (g_menu_pt ? "voltar" : "back")}},
     };
     int set = (s_open ? 2 : 0) + !keyboard_hints(), fam = family(), i;
     float x0 = x;
 
     if (s_open && s_capture) {
-        const char *text = s_slot < 2 ? "Press a key (Esc: cancel)" : "Press a button (Back: cancel)";
+        const char *text = s_slot < 2 ? (g_menu_pt ? "Pressione uma tecla (Esc: cancelar)" : "Press a key (Esc: cancel)") : (g_menu_pt ? "Pressione um botão (Back: cancelar)" : "Press a button (Back: cancel)");
 
         if (draw) {
             skin_ink(r, INK_DIM);
@@ -452,10 +454,11 @@ void controls_draw(SDL_Renderer *r, float x, float y, float w, int rows) {
     int blink = (SDL_GetTicks() / 267) & 1;
 
     skin_ink(r, INK_LABEL);
-    skin_text(r, x + 10, y + 8, "Controls");
+    skin_text(r, x + 10, y + 8, (g_menu_pt ? "Controles" : "Controls"));
     skin_ink(r, INK_HEAD);
-    skin_text(r, x + COL[0] + 14, y + 8, "Keyboard");
-    skin_text(r, x + COL[2] + 6, y + 8, "Pad");
+    skin_text(r, x + COL[0] + 14, y + 8, (g_menu_pt ? "Teclado" : "Keyboard"));
+    const char *pad_title = g_menu_pt ? "Controle" : "Pad";
+    skin_text(r, x + SDL_min(COL[2] + 6, w - 10 - skin_text_width(pad_title)), y + 8, pad_title);
     skin_rule(r, x + 4, x + w - 5, y + 21);
 
     for (i = 0; i < rows && first + i < LINES; i++) {
@@ -469,9 +472,9 @@ void controls_draw(SDL_Renderer *r, float x, float y, float w, int rows) {
         }
         skin_ink(r, INK_LABEL);
         if (bit < 0) {
-            skin_text(r, x + 26, ly, line == LINE_SWAP ? "Swap Triangle/Circle" : "Reset to defaults");
+            skin_text(r, x + 26, ly, line == LINE_SWAP ? (g_menu_pt ? "Inverter Triângulo e Círculo" : "Swap Triangle/Circle") : (g_menu_pt ? "Restaurar padrão" : "Reset to defaults"));
             if (line == LINE_SWAP) { /* on or off, so it shows it took */
-                const char *state = pad_swapped() ? "On" : "Off";
+                const char *state = g_menu_pt ? (pad_swapped() ? "Sim" : "Não") : (pad_swapped() ? "On" : "Off");
 
                 skin_ink(r, INK_VALUE);
                 skin_text(r, x + w - 12 - skin_text_width(state), ly, state);
@@ -479,7 +482,7 @@ void controls_draw(SDL_Renderer *r, float x, float y, float w, int rows) {
             continue;
         }
         button(r, FAM_PS5, PLACE[bit], x + 10, ly, 1, 1);
-        skin_text(r, x + 26, ly, LABELS[bit]);
+        skin_text(r, x + 26, ly, g_menu_pt ? LABELS_PT[bit] : LABELS[bit]);
         for (slot = 0; slot < 3; slot++) {
             float sx = x + COL[slot];
             int code = slot < 2 ? pad_keys(bit)[slot] : *pad_source(bit);

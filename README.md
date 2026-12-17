@@ -128,7 +128,7 @@ don't see them either: copy your `saves/` folder before updating.
 | Backspace | Select |
 | F11 or Alt+Enter | Fullscreen |
 | F10 | Performance meter in fights (`perf = 1` starts it on); writes `perf/battle_<time>.csv` |
-| Tab (gamepad: R3) | Fast forward: x2, x3, x5, off |
+| Tab (gamepad: R3) | Fast forward: x2, x3, off |
 | Esc (gamepad: Back) | Options menu |
 
 A gamepad works too (an Xbox pad or any SDL knows: A cross, B circle, X square, Y triangle, triggers L2 / R2, analog
@@ -168,7 +168,7 @@ button can be changed in the options menu's Input tab, **Controls**.
 | Integer scaling | the picture a whole multiple of the game's 240 rows, with bars around it: every pixel the same size on screen. Off by default |
 | Controls | each PlayStation button's two keys and gamepad button: pick a slot, press the key or button (Esc / Back cancels); Del / Y clears it, the second to last line swaps Triangle (the game's cancel) and Circle, to cancel on B; the last puts the defaults back. A key or button set to one leaves any other it was on |
 | Button icons | the menu's icons: PS1 (the game's own in its texts), PS3, PS4, PS5 (the default), Xbox 360, Xbox One, Xbox Series, Switch, Keyboard, or Auto (the keyboard or the gamepad you used last, by its maker). The game's texts show their buttons (✕ ○ □ △) the same way, as the key or button each is bound to. By [Xelu](https://thoseawesomeguys.com/prompts/) |
-| Menus in fast forward | with fast forward on, a menu's cursor keeps its normal pace while a direction is held, instead of racing at x2, x3 or x5 |
+| Menus in fast forward | with fast forward on, a menu's cursor keeps its normal pace while a direction is held, instead of racing at x2 or x3 |
 | Menu cursor wraps | up from the first row goes to the last and down from the last to the first, in the field menu, the item lists, the shops and the techniques list; the other menus keep stopping at their ends |
 | Skip PRESS START | the title screen shows New game / Continue at once, without waiting for Start (and without its ten seconds' timeout) |
 | Game language | `game_language` (Input tab, launcher): `en`, `fr`, `de`, `it`, `es` or `ja` skips the language screen at start and opens the game in that language; `unset` shows the screen. Takes effect on restart. Unset by default |
@@ -178,7 +178,7 @@ button can be changed in the options menu's Input tab, **Controls**.
 | Fast travel | on the map screen (the field menu's Map), X on a visited area asks, and Yes takes you there at once, through one of the game's own doors into it that is open at that point of the story. It only works from where you could walk out to another area at that moment (not from a room only an event lets you leave). Once you have been to Amaterasu, Square switches between the two servers' maps. Off by default. After [Flawe's Mod](https://www.romhacking.net/hacks/9376/), by Flawe |
 | Objective on map | the map screen blinks the area where the story's next step happens (visited or not); on the other server's map when the step is there. Off by default |
 | Digilog | a last row of the field menu, DIGILOG: a journal in the item list's own panels, two tabs turned with left / right. Active: the story's current step and the side quests found (8 DDNA bosses, the old weapons, the dungeons' knights and masters, the Black Kings, the Undersea Base's two (while the story is there) and a few errands, each titled with its reward's name); Done: what is behind. Each with the place it happens at and what to do; L1 / R1 turn the pages, X shows the place on the map. Off by default |
-| Fast forward | x2, x3 or x5 (Tab or R3 while playing); the music keeps its speed. Not saved |
+| Fast forward | x2 or x3 (Tab or R3 while playing); the music keeps its speed. Not saved |
 | Extra starter packs | three more packs to pick in a new game: Dragon (Agumon, Guilmon, Veemon), Tactical (Kotemon, Monmon, Patamon), Mystic (Kumamon, Renamon, Veemon) |
 | BladeGarurumon | a 45th Digimon every partner can learn, with Growlmon and Grizzmon at level 40: its own model (made at start from your disc's), techniques and signature, Solar Laser. Saves stay standard memory cards: its progress sits in the card file's spare space (see *Extra Digimon and your saves*), and an older save is carried over |
 | Full EXP Share | every party partner still above 0 HP at battle end gets the full partner EXP, even if benched; its selected or used digivolutions get full Digimon EXP. Knocked-out partners get neither. Each partner gets the whole reward, not a share, so with three partners the party earns three times the EXP. Off by default |

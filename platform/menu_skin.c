@@ -257,6 +257,8 @@ static const struct {
     char c;
     uint8_t w, rows[7]; /* bit 0 is the left column */
 } SIGNS[] = {
+    {'(', 3, {4, 2, 1, 1, 1, 2, 4}},
+    {')', 3, {1, 2, 4, 4, 4, 2, 1}},
     {'>', 5, {0x01, 0x02, 0x04, 0x08, 0x04, 0x02, 0x01}},
     {'<', 5, {0x08, 0x04, 0x02, 0x01, 0x02, 0x04, 0x08}},
     {'%', 7, {0x23, 0x33, 0x10, 0x18, 0x0C, 0x66, 0x62}},
@@ -273,6 +275,45 @@ static int sign_of(int c) {
     return -1;
 }
 
+/* The game's menu font maps ASCII. Compose Portuguese accents on its
+   original letters, with the same advance for measurement and drawing. */
+static int base_letter(int c) {
+    switch (c) {
+    case 0xe1: case 0xe2: case 0xe3: return 'a';
+    case 0xe7: return 'c';
+    case 0xe9: case 0xea: return 'e';
+    case 0xcd: return 'I';
+    case 0xed: return 'i';
+    case 0xf3: case 0xf4: case 0xf5: return 'o';
+    case 0xfa: return 'u';
+    default: return c;
+    }
+}
+
+static void accent(SDL_Surface *surf, int c, int center, int top, int bottom) {
+    int x, y, rows[2] = {4, 2};
+    int origin = top - 3;
+    if (c == 0xe7) {
+        rows[0] = 2; rows[1] = 1;
+        origin = bottom + 1;
+    } else if (c == 0xe3 || c == 0xf5) {
+        rows[0] = 9; rows[1] = 6;
+    } else if (c == 0xe2 || c == 0xea || c == 0xf4) {
+        rows[0] = 2; rows[1] = 5;
+    } else if (c == 0xed) {
+        origin = top - 1; /* use the dot as the bottom of the acute */
+    }
+    for (y = 0; y < 2; y++) {
+        int py = origin + y;
+        if (py < 0 || py >= surf->h) continue;
+        for (x = 0; x < 4; x++) {
+            int px = center - 1 + x;
+            if ((rows[y] & (1 << x)) && px >= 0 && px < surf->w)
+                ((Uint32 *)((Uint8 *)surf->pixels + py * surf->pitch))[px] = 0xffffffffu;
+        }
+    }
+}
+
 static int advance(int c) {
     const uint8_t *gl = glyph_of(c);
     int i;
@@ -287,10 +328,10 @@ float skin_text_width(const char *s) {
     float w = 0;
 
     if (!font_ready()) {
-        return 8.0f * SDL_strlen(s);
+        return 8.0f * SDL_utf8strlen(s);
     }
-    for (; *s; s++) {
-        w += advance((unsigned char)*s);
+    while (*s) {
+        w += advance(base_letter(SDL_StepUTF8(&s, NULL)));
     }
     return w;
 }
@@ -304,15 +345,17 @@ static SDL_Texture *line_texture(SDL_Renderer *r, const char *s, int width) {
         return NULL;
     }
     SDL_ClearSurface(surf, 0, 0, 0, 0);
-    for (; *s; s++) {
-        const uint8_t *gl = glyph_of((unsigned char)*s);
+    while (*s) {
+        int cp = SDL_StepUTF8(&s, NULL), base = base_letter(cp);
+        int top = LINE_H, bottom = -1;
+        const uint8_t *gl = glyph_of(base);
         int x, y;
 
         if (gl == NULL) {
-            int i = sign_of((unsigned char)*s), row, col;
+            int i = sign_of(base), row, col;
             const uint8_t *ref = glyph_of('5'); /* a digit's top and shading, row by row */
 
-            if (i >= 0 && s[0] == '%') {
+            if (i >= 0 && base == '%') {
                 pen++;
             }
             if (i >= 0 && ref != NULL) {
@@ -351,10 +394,14 @@ static SDL_Texture *line_texture(SDL_Renderer *r, const char *s, int width) {
                 if (c != 0) { /* the palette's brightness only: the ink tints it, whichever palette row the font has */
                     unsigned l = SDL_max(SDL_max(c & 31, c >> 5 & 31), c >> 10 & 31) << 3;
 
+                    top = SDL_min(top, py);
+                    bottom = SDL_max(bottom, py);
                     ((uint32_t *)((uint8_t *)surf->pixels + py * surf->pitch))[px] = l | l << 8 | l << 16 | 0xFF000000u;
                 }
             }
         }
+        if (cp != base && bottom >= 0)
+            accent(surf, cp, pen + (int8_t)gl[7] + gl[5] / 2, top, bottom);
         pen += gl[9] + (int8_t)gl[7];
     }
     t = SDL_CreateTextureFromSurface(r, surf);

@@ -207,6 +207,8 @@ static void read_ini(int data_only) {
             g_battle_form_name = atoi(value) != 0;
         } else if (SDL_strcasecmp(key, "fix_equip_stacking") == 0) {
             g_fix_equip_stacking = atoi(value) != 0;
+        } else if (SDL_strcasecmp(key, "settings_language") == 0) {
+            g_menu_pt = SDL_strcasecmp(value, "pt-BR") == 0;
         } else if (SDL_strcasecmp(key, "menu_wrap") == 0) {
             g_menu_wrap = atoi(value) != 0;
         } else if (SDL_strcasecmp(key, "ff_menu_speed") == 0) {

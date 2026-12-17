@@ -13,3 +13,4 @@ build-o2/
 TODO.md
 tools/todo_summary.py
 build-msvc/
+.idea

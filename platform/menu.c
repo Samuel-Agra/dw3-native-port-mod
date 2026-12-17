@@ -10,26 +10,47 @@
 extern int NTSC_MODE; /* the game's: 60 Hz (its NTSC mode) rather than 50 */
 void SsSetTickMode(long mode);
 
-enum { FPS, SCALE, SUBPIXEL, DEPTH, WIDESCREEN, PERSPECTIVE, SMOOTH_3D, TRUE_COLOR, DITHER, SOFT_SHADOWS, BATTLE_SHADOWS, BATTLE_SKY, BATTLE_FORM_NAME, MOVIES, VSYNC, FULLSCREEN, WINDOW, INACTIVE, RUMBLE, DEADZONE, FAST_TEXT, FAST_FORWARD, FF_MENUS, FAST_TRAVEL, MAP_OBJECTIVE, JOURNAL, EXTRA_PACKS, BLADEGARURUMON, FULL_EXP_SHARE, DV_EXP_SHARE, BLAST_PER_TURN, TECHNIQUE_VISUALS, SOBER_DISK_SHOPS, HEAL_LEVELUP, SAVE_ANYWHERE, FIX_EQUIP, CUSTOM_EFFECTS, CUSTOM_SOUNDS, CUSTOM_SCRIPTS, ICONS, CONTROLS, SKIP_START, SKIP_SCENES, GAME_LANGUAGE, MENU_WRAP, QUIT_GAME, SHARPEN, BRIGHTNESS, GAMMA, SATURATION, SCANLINES, INTEGER_SCALE, SMAA, FSR, PRESET, UP_MODE, RENDERER, ITEMS };
+enum { FPS, SCALE, SUBPIXEL, DEPTH, WIDESCREEN, PERSPECTIVE, SMOOTH_3D, TRUE_COLOR, DITHER, SOFT_SHADOWS, BATTLE_SHADOWS, BATTLE_SKY, BATTLE_FORM_NAME, MOVIES, VSYNC, FULLSCREEN, WINDOW, INACTIVE, RUMBLE, DEADZONE, FAST_TEXT, FAST_FORWARD, FF_MENUS, FAST_TRAVEL, MAP_OBJECTIVE, JOURNAL, EXTRA_PACKS, BLADEGARURUMON, FULL_EXP_SHARE, DV_EXP_SHARE, BLAST_PER_TURN, TECHNIQUE_VISUALS, SOBER_DISK_SHOPS, HEAL_LEVELUP, SAVE_ANYWHERE, FIX_EQUIP, CUSTOM_EFFECTS, CUSTOM_SOUNDS, CUSTOM_SCRIPTS, ICONS, CONTROLS, SKIP_START, SKIP_SCENES, GAME_LANGUAGE, MENU_WRAP, QUIT_GAME, SHARPEN, BRIGHTNESS, GAMMA, SATURATION, SCANLINES, INTEGER_SCALE, SMAA, FSR, PRESET, UP_MODE, RENDERER, SETTINGS_LANGUAGE, ITEMS };
 
 static const char *LABELS[ITEMS] = {
     "Frame rate", "Resolution", "Sub-pixel 3D", "Depth buffer", "Widescreen battles", "Perspective 3D", "Smooth 3D textures", "True colour", "Dithering", "Soft shadows", "Battle shadows", "Battle sky and fog", "Form name in battle", "Smooth movies", "VSync", "Fullscreen", "Window size", "Inactive window", "Vibration", "Stick deadzone",
     "Fast text (hold X)", "Fast forward (Tab/R3)", "Menus in fast forward", "Fast travel (map, X)", "Objective on map", "Digilog (field menu)", "Extra starter packs", "BladeGarurumon", "Full EXP Share", "DV EXP for the bench", "Blast gauge per turn", "Tech visual upgrade", "Items while confused", "Heal on level up", "Save anywhere", "Crest fix", "Custom effects", "Custom sounds", "Custom scripts",
     "Button icons", "Controls", "Skip PRESS START", "Skip scenes (hold Sq)", "Game language", "Menu cursor wraps", "Quit game",
-    "Sharpen", "Brightness", "Gamma", "Saturation", "Scanlines", "Integer scaling", "SMAA anti-aliasing", "Upscaling", "Preset", "Upscaler mode", "Renderer",
+    "Sharpen", "Brightness", "Gamma", "Saturation", "Scanlines", "Integer scaling", "SMAA anti-aliasing", "Upscaling", "Preset", "Upscaler mode", "Renderer", "Settings language",
+};
+
+static const char *const LABELS_PT[ITEMS] = {
+    "Taxa de quadros", "Resolução", "Precisão subpixel em 3D", "Buffer de profundidade",
+    "Batalhas em tela ampla", "Correção de perspectiva", "Suavizar texturas 3D",
+    "Cores de 24 bits", "Dithering", "Sombras suaves", "Sombras nas batalhas",
+    "Céu e névoa nas batalhas", "Nome da forma em batalha", "Suavizar vídeos",
+    "Sincronização vertical", "Tela cheia", "Tamanho da janela", "Janela em segundo plano",
+    "Vibração", "Zona morta do analógico", "Texto rápido (segure X)", "Acelerar (Tab/R3)",
+    "Manter velocidade dos menus", "Viagem rápida (X no mapa)", "Objetivo no mapa",
+    "Digilog no menu de campo", "Mais equipes iniciais", "BladeGarurumon",
+    "EXP integral para a equipe", "EXP de DV para reservas", "Carregar Blast a cada turno",
+    "Efeitos aprimorados das técnicas", "Usar itens sob confusão", "Curar ao subir de nível",
+    "Salvar em qualquer lugar", "Corrigir efeitos dos Crests", "Efeitos personalizados",
+    "Sons personalizados", "Scripts personalizados", "Ícones dos botões", "Configurar controles",
+    "Pular tela de início", "Pular cenas (segure Quadrado)", "Idioma do jogo", "Navegação circular",
+    "Sair do jogo", "Nitidez", "Brilho", "Gama", "Saturação", "Linhas de varredura",
+    "Escala inteira", "Suavização de serrilhado (SMAA)", "Upscaling", "Perfil gráfico",
+    "Modo de upscaling", "API gráfica", "Idioma das configurações",
 };
 
 /* the tabs and their options, each list ending with -1 */
 #define TABS 4
 #define ROWS 12 /* the rows shown: the box stays the same size, a longer tab scrolls */
 #define MAX_ITEMS 20
+int g_menu_pt;
+static const char *const TABS_PT[TABS] = {"Tela", "Gráficos", "Controles", "Mods"};
 static const char *TAB_NAMES[TABS] = {"Display", "Graphics", "Input", "Mods"};
 static const int TAB_ITEMS[TABS][MAX_ITEMS + 1] = {
 #ifdef _WIN64 /* the 32-bit build has OpenGL alone: no Renderer, no Upscaler mode (FSR 3.1 and DLSS are Direct3D 12's) */
-    {FPS, RENDERER, FULLSCREEN, WINDOW, INTEGER_SCALE, WIDESCREEN, VSYNC, MOVIES, INACTIVE, QUIT_GAME, -1},
+    {FPS, RENDERER, FULLSCREEN, WINDOW, INTEGER_SCALE, WIDESCREEN, VSYNC, MOVIES, INACTIVE, SETTINGS_LANGUAGE, QUIT_GAME, -1},
     {PRESET, SCALE, SUBPIXEL, DEPTH, PERSPECTIVE, SMOOTH_3D, TRUE_COLOR, DITHER, SOFT_SHADOWS, BATTLE_SHADOWS, BATTLE_SKY, BATTLE_FORM_NAME, SMAA, FSR, UP_MODE, SHARPEN, BRIGHTNESS, GAMMA, SATURATION, SCANLINES, -1},
 #else
-    {FPS, FULLSCREEN, WINDOW, INTEGER_SCALE, WIDESCREEN, VSYNC, MOVIES, INACTIVE, QUIT_GAME, -1},
+    {FPS, FULLSCREEN, WINDOW, INTEGER_SCALE, WIDESCREEN, VSYNC, MOVIES, INACTIVE, SETTINGS_LANGUAGE, QUIT_GAME, -1},
     {PRESET, SCALE, SUBPIXEL, DEPTH, PERSPECTIVE, SMOOTH_3D, TRUE_COLOR, DITHER, SOFT_SHADOWS, BATTLE_SHADOWS, BATTLE_SKY, BATTLE_FORM_NAME, SMAA, FSR, SHARPEN, BRIGHTNESS, GAMMA, SATURATION, SCANLINES, -1},
 #endif
     {ICONS, CONTROLS, FAST_FORWARD, FF_MENUS, SKIP_START, SKIP_SCENES, GAME_LANGUAGE, MENU_WRAP, RUMBLE, DEADZONE, -1},
@@ -92,6 +113,7 @@ static int *const PRESET_VARS[] = {&g_perspective, &g_smooth_3d, &g_true_color, 
                                    &g_battle_shadows, &g_battle_sky, &g_smaa, &g_fsr, &g_sharpen, &g_scanlines};
 enum { PRESET_N = SDL_arraysize(PRESET_VARS), PRESETS = 3 };
 static const char *PRESET_NAMES[PRESETS + 1] = {"Original", "Enhanced", "Remaster", "Custom"};
+static const char *const PRESETS_PT[PRESETS + 1] = {"Original", "Aprimorado", "Remasterizado", "Personalizado"};
 static const signed char PRESET_VALUES[PRESETS][PRESET_N] = {
     {0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0},
     {1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0},
@@ -121,53 +143,54 @@ static void value(int item, char *out, size_t size) {
     int on = 0;
 
     switch (item) {
+    case SETTINGS_LANGUAGE: SDL_snprintf(out, size, "%s", g_menu_pt ? "Português (BR)" : "English"); return;
     case FPS: SDL_snprintf(out, size, NTSC_MODE ? "60 Hz" : "50 Hz (original)"); return;
-    case SCALE: if (gfx_scale_tied()) { SDL_snprintf(out, size, "%dx%d (mode)", 320 * gfx_scale(), 240 * gfx_scale()); return; } SDL_snprintf(out, size, g_res_scale > 1 ? "%dx%d" : "%dx%d (original)", 320 * g_res_scale, 240 * g_res_scale); return;
+    case SCALE: if (gfx_scale_tied()) { SDL_snprintf(out, size, (g_menu_pt ? "%dx%d (modo)" : "%dx%d (mode)"), 320 * gfx_scale(), 240 * gfx_scale()); return; } SDL_snprintf(out, size, g_res_scale > 1 ? "%dx%d" : "%dx%d (original)", 320 * g_res_scale, 240 * g_res_scale); return;
     case WINDOW: SDL_snprintf(out, size, "%dx%d", video_window_width(window_scale()), 240 * window_scale()); return;
     case DEADZONE: SDL_snprintf(out, size, "%d%%", (g_deadzone * 100 + 16383) / 32767); return;
-    case FAST_FORWARD: SDL_snprintf(out, size, g_ff_speed > 1 ? "x%d" : "Off", g_ff_speed); return;
+    case FAST_FORWARD: SDL_snprintf(out, size, g_ff_speed > 1 ? "x%d" : (g_menu_pt ? "Desligado" : "Off"), g_ff_speed); return;
     case ICONS: {
         static const char *SHOWN[ICONS_COUNT] = {"Auto", "PS1", "PS3", "PS4", "PS5", "Xbox 360", "Xbox One", "Xbox Series", "Switch", "Keyboard"};
 
-        SDL_snprintf(out, size, "%s", SHOWN[g_icons]);
+        SDL_snprintf(out, size, "%s", g_menu_pt && g_icons == ICONS_KEYBOARD ? "Teclado" : SHOWN[g_icons]);
         return;
     }
-    case INACTIVE: SDL_snprintf(out, size, "%s", g_inactive_window == 2 ? "Pause" : g_inactive_window == 1 ? "Mute" : "Off"); return;
+    case INACTIVE: SDL_snprintf(out, size, "%s", g_inactive_window == 2 ? (g_menu_pt ? "Pausar" : "Pause") : g_inactive_window == 1 ? (g_menu_pt ? "Silenciar" : "Mute") : (g_menu_pt ? "Desligado" : "Off")); return;
     case CONTROLS: SDL_snprintf(out, size, ">"); return;
-    case SHARPEN: SDL_snprintf(out, size, g_sharpen ? "%d" : "Off", g_sharpen); return;
-    case PRESET: SDL_snprintf(out, size, "%s", PRESET_NAMES[preset()]); return;
+    case SHARPEN: SDL_snprintf(out, size, g_sharpen ? "%d" : (g_menu_pt ? "Desligado" : "Off"), g_sharpen); return;
+    case PRESET: SDL_snprintf(out, size, "%s", (g_menu_pt ? PRESETS_PT : PRESET_NAMES)[preset()]); return;
     case SMAA: on = g_smaa; break;
     case FSR: {
         int st = gfx_fsr3_status(), sd = gfx_dlss_status();
 
         if (g_fsr == 3) {
-            SDL_snprintf(out, size, sd < 0 ? "DLSS (not here)" : sd == 0 ? "DLSS (restart)" : sd == 2 ? "DLSS (lower res.)" : "DLSS");
+            SDL_snprintf(out, size, sd < 0 ? (g_menu_pt ? "DLSS (indisponível)" : "DLSS (not here)") : sd == 0 ? (g_menu_pt ? "DLSS (reinicie)" : "DLSS (restart)") : sd == 2 ? (g_menu_pt ? "DLSS (reduza a resolução)" : "DLSS (lower res.)") : "DLSS");
         } else {
-            SDL_snprintf(out, size, g_fsr == 0 ? "Off" : g_fsr == 1 ? "FSR 1" : st == 0 ? "FSR 3.1 (restart)" : st == 2 ? "FSR 3.1 (lower res.)" : "FSR 3.1");
+            SDL_snprintf(out, size, g_fsr == 0 ? (g_menu_pt ? "Desligado" : "Off") : g_fsr == 1 ? "FSR 1" : st == 0 ? (g_menu_pt ? "FSR 3.1 (reinicie)" : "FSR 3.1 (restart)") : st == 2 ? (g_menu_pt ? "FSR 3.1 (reduza a resolução)" : "FSR 3.1 (lower res.)") : "FSR 3.1");
         }
         return;
     }
     case UP_MODE:
         if (gfx_fsr3_status() < 0 && gfx_dlss_status() < 0) { /* OpenGL running: kept for Direct3D 12 */
-            SDL_snprintf(out, size, "(not here)");
+            SDL_snprintf(out, size, (g_menu_pt ? "(indisponível)" : "(not here)"));
             return;
         }
-        SDL_snprintf(out, size, "%s", g_up_mode == 0 ? (g_fsr == 2 ? "Native AA" : "DLAA") : g_up_mode == 1 ? "Quality" : g_up_mode == 2 ? "Balanced" : "Performance"); return;
-    case SCANLINES: SDL_snprintf(out, size, g_scanlines ? "%d" : "Off", g_scanlines); return;
+        SDL_snprintf(out, size, "%s", g_up_mode == 0 ? (g_fsr == 2 ? (g_menu_pt ? "AA nativo" : "Native AA") : "DLAA") : g_up_mode == 1 ? (g_menu_pt ? "Qualidade" : "Quality") : g_up_mode == 2 ? (g_menu_pt ? "Equilibrado" : "Balanced") : (g_menu_pt ? "Desempenho" : "Performance")); return;
+    case SCANLINES: SDL_snprintf(out, size, g_scanlines ? "%d" : (g_menu_pt ? "Desligado" : "Off"), g_scanlines); return;
     case INTEGER_SCALE: on = g_integer_scale; break;
     case BRIGHTNESS: SDL_snprintf(out, size, g_brightness ? "%+d" : "0", g_brightness); return;
     case GAMMA: SDL_snprintf(out, size, g_gamma ? "%+d" : "0", g_gamma); return;
     case SATURATION: SDL_snprintf(out, size, g_saturation ? "%+d" : "0", g_saturation); return;
-    case QUIT_GAME: SDL_snprintf(out, size, s_quit_armed ? "Press again" : ">"); return;
+    case QUIT_GAME: SDL_snprintf(out, size, s_quit_armed ? (g_menu_pt ? "Pressione de novo" : "Press again") : ">"); return;
     case RENDERER: { /* the one asked for, and what runs: Auto's pick, a restart pending, or OpenGL in its place */
         static const char *NAMES[3] = {"Auto", "D3D12", "OpenGL"};
 
         if (s_renderer_was >= 0 && g_renderer != s_renderer_was) {
-            SDL_snprintf(out, size, "%s (restart)", NAMES[g_renderer]);
+            SDL_snprintf(out, size, (g_menu_pt ? "%s (reinicie)" : "%s (restart)"), NAMES[g_renderer]);
         } else if (g_renderer == 0) {
             SDL_snprintf(out, size, "Auto (%s)", gfx_name());
         } else {
-            SDL_snprintf(out, size, SDL_strcmp(NAMES[g_renderer], gfx_name()) != 0 ? "%s (not here)" : "%s", NAMES[g_renderer]);
+            SDL_snprintf(out, size, SDL_strcmp(NAMES[g_renderer], gfx_name()) != 0 ? (g_menu_pt ? "%s (indisponível)" : "%s (not here)") : "%s", NAMES[g_renderer]);
         }
         return;
     }
@@ -201,7 +224,8 @@ static void value(int item, char *out, size_t size) {
     case SKIP_SCENES: on = g_skip_scenes; break;
     case GAME_LANGUAGE: {
         static const char *NAMES[] = {"Unset", "English", "French", "German", "Italian", "Spanish", "Japanese"};
-        SDL_snprintf(out, size, "%s", NAMES[g_game_language >= 0 && g_game_language <= 6 ? g_game_language : 0]);
+        static const char *const PT[] = {"Padrão", "Inglês", "Francês", "Alemão", "Italiano", "Espanhol", "Japonês"};
+        SDL_snprintf(out, size, "%s", (g_menu_pt ? PT : NAMES)[g_game_language >= 0 && g_game_language <= 6 ? g_game_language : 0]);
         return;
     }
     case FF_MENUS: on = g_ff_menu_speed; break;
@@ -213,7 +237,7 @@ static void value(int item, char *out, size_t size) {
     case CUSTOM_SOUNDS: on = g_custom_sounds; break;
     case CUSTOM_SCRIPTS: on = g_custom_scripts; break;
     }
-    SDL_snprintf(out, size, on ? "On" : "Off");
+    SDL_snprintf(out, size, "%s", g_menu_pt ? (on ? "Sim" : "Não") : (on ? "On" : "Off"));
 }
 
 /* Left / right (dir -1 / 1), or Enter / A (dir 0, as right) */
@@ -221,6 +245,7 @@ static void change(int item, int dir) {
     int scale;
 
     switch (item) {
+    case SETTINGS_LANGUAGE: g_menu_pt = !g_menu_pt; break;
     case FPS: set_fps(!NTSC_MODE); break;
     case SCALE: g_res_scale = (g_res_scale + (dir < 0 ? 6 : 0)) % 8 + 1; break; /* 1-8, round */
     case DITHER: g_dither_on = !g_dither_on; break;
@@ -329,7 +354,7 @@ static void change(int item, int dir) {
 /* native.ini's "key = value" lines get the new values; missing keys are
    added, the bindings' only when not the default */
 static void save(void) {
-    static const char *KEYS[] = {"fps", "render_scale", "dither", "smooth_movies", "fullscreen", "scale", "rumble", "deadzone", "fast_text", "extra_packs", "bladegarurumon", "soft_shadows", "true_color", "perspective", "smooth_3d", "battle_shadows", "widescreen", "vsync", "fast_travel", "map_objective", "journal", "icons", "battle_sky", "full_exp_share", "save_anywhere", "custom_effects", "custom_sounds", "custom_scripts", "inactive_window", "heal_on_levelup", "skip_press_start", "ff_menu_speed", "menu_wrap", "battle_form_name", "fix_equip_stacking", "technique_visuals", "sharpen", "brightness", "gamma", "saturation", "scanlines", "integer_scale", "smaa", "fsr", "upscale_mode", "renderer", "sober_disk_shops", "skip_scenes", "game_language", "dv_exp_share", "blast_per_turn"};
+    static const char *KEYS[] = {"fps", "render_scale", "dither", "smooth_movies", "fullscreen", "scale", "rumble", "deadzone", "fast_text", "extra_packs", "bladegarurumon", "soft_shadows", "true_color", "perspective", "smooth_3d", "battle_shadows", "widescreen", "vsync", "fast_travel", "map_objective", "journal", "icons", "battle_sky", "full_exp_share", "save_anywhere", "custom_effects", "custom_sounds", "custom_scripts", "inactive_window", "heal_on_levelup", "skip_press_start", "ff_menu_speed", "menu_wrap", "battle_form_name", "fix_equip_stacking", "technique_visuals", "sharpen", "brightness", "gamma", "saturation", "scanlines", "integer_scale", "smaa", "fsr", "upscale_mode", "renderer", "sober_disk_shops", "skip_scenes", "game_language", "dv_exp_share", "blast_per_turn", "settings_language"};
     enum { FIXED = SDL_arraysize(KEYS), ALL = FIXED + 32 };
     char path[1100], line[1200], key[32], names[ALL][32], vals[ALL][64];
     int done[ALL] = {0}, i, n = ALL;
@@ -388,6 +413,7 @@ static void save(void) {
     SDL_snprintf(vals[48], 16, "%s", GAME_LANG_KEYS[g_game_language >= 0 && g_game_language <= 6 ? g_game_language : 0]);
     SDL_snprintf(vals[49], 16, "%d", g_dv_exp_share);
     SDL_snprintf(vals[50], 16, "%d", g_blast_per_turn);
+    SDL_snprintf(vals[51], 16, "%s", g_menu_pt ? "pt-BR" : "en");
     for (i = 0; i < ALL; i++) {
         if (i < FIXED) {
             SDL_strlcpy(names[i], KEYS[i], sizeof names[i]);
@@ -593,6 +619,7 @@ void menu_draw(SDL_Renderer *r) {
     static int tried;
     SDL_FRect box = {8, 0, 304, 46 + ROWS * 14 + 18};
     int n = tab_count(s_tab), i, *top, blink = (SDL_GetTicks() / 267) & 1;
+    const char *const *tabs = g_menu_pt ? TABS_PT : TAB_NAMES;
     float x;
     char text[32];
 
@@ -629,11 +656,11 @@ void menu_draw(SDL_Renderer *r) {
     skin_ink(r, INK_HEAD);
     controls_tab_icons(r, box.x + 18, box.x + box.w - 30, box.y + 8);
     for (i = 0, x = 0; i < TABS; i++) {
-        x += skin_text_width(TAB_NAMES[i]) + (i ? 8 : 0);
+        x += skin_text_width(tabs[i]) + (i ? 8 : 0);
     }
     x = box.x + (box.w - x) / 2; /* centred between L1 and R1 */
     for (i = 0; i < TABS; i++) {
-        float w = skin_text_width(TAB_NAMES[i]);
+        float w = skin_text_width(tabs[i]);
 
         if (i == s_tab) {
             SDL_FRect t = {x - 3, box.y + 5, w + 6, 14};
@@ -643,7 +670,7 @@ void menu_draw(SDL_Renderer *r) {
         } else {
             skin_ink(r, INK_DIM);
         }
-        skin_text(r, x, box.y + 8, TAB_NAMES[i]);
+        skin_text(r, x, box.y + 8, tabs[i]);
         x += w + 8;
     }
     skin_rule(r, box.x + 4, box.x + box.w - 5, box.y + 21);
@@ -666,7 +693,7 @@ void menu_draw(SDL_Renderer *r) {
             skin_row(r, &bar);
         }
         skin_ink(r, INK_LABEL);
-        skin_text(r, box.x + 10, y, LABELS[item]);
+        skin_text(r, box.x + 10, y, g_menu_pt ? LABELS_PT[item] : LABELS[item]);
         value(item, text, sizeof text);
         skin_ink(r, INK_VALUE);
         skin_text(r, box.x + box.w - 10 - skin_text_width(text), y, text);

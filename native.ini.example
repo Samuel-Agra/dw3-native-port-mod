@@ -116,7 +116,7 @@ icons = ps5
 fps = 50
 
 # 1: holding X advances the texts (outside battles and card games, where X
-# confirms commands). Tab or R3 cycles fast forward (x2, x3, x5), not saved
+# confirms commands). Tab or R3 cycles fast forward (x2, x3), not saved
 fast_text = 1
 
 # 1: on the map screen, X on a visited area asks, and Yes takes you there
@@ -171,6 +171,9 @@ sober_disk_shops = 0
 # down from the last to the first (the field menu, the item lists and shops, the
 # techniques list). The other menus keep stopping at their ends.
 menu_wrap = 0
+
+# Language of the Esc settings menu only: en or pt-BR
+settings_language = en
 
 # 1: the battle HUD names the partner's current form, which follows a
 # digivolution, when its model changes, instead of its base form (long names

@@ -47,6 +47,7 @@ struct SDL_Surface *video_boot_picture(void); /* the boot image as drawn on the 
 union SDL_Event;
 struct SDL_Renderer;
 int menu_active(void);   /* the game waits while it is open */
+extern int g_menu_pt; /* ESC menu only, independent of the disc language */
 void menu_toggle(void);
 void native_quit(void); /* the field menu's Quit (include/native.h): saves the menu's changes, then exits */
 int menu_event(const union SDL_Event *e); /* 1: the menu's */
